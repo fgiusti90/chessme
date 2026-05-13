@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chessme · ajedrez 3D</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header id="hud-top">
+      <div class="brand">chessme</div>
+      <div class="turn">
+        <span class="dot"></span>
+        <span id="turn-label">Turno: Blancas</span>
+      </div>
+      <div id="status-msg"></div>
+    </header>
+
+    <aside id="hud-right">
+      <section class="panel">
+        <h3>Modo</h3>
+        <div class="seg">
+          <button class="seg-btn active" data-mode="ai">vs IA</button>
+          <button class="seg-btn" data-mode="hotseat">2 jugadores</button>
+        </div>
+      </section>
+
+      <section class="panel" id="ai-panel">
+        <h3>Nivel IA</h3>
+        <input type="range" id="ai-level" min="0" max="20" step="1" value="5" />
+        <div class="level-label"><span id="level-name">Casual</span> <span id="level-num">(5)</span></div>
+      </section>
+
+      <section class="panel">
+        <h3>Capturas</h3>
+        <div class="captured">
+          <div class="row">
+            <span class="lbl">Blancas tomaron:</span>
+            <span id="captured-by-white" class="pieces"></span>
+          </div>
+          <div class="row">
+            <span class="lbl">Negras tomaron:</span>
+            <span id="captured-by-black" class="pieces"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Movimientos</h3>
+        <ol id="move-list"></ol>
+      </section>
+
+      <section class="panel actions">
+        <button id="btn-new">Nueva partida</button>
+        <button id="btn-undo">Deshacer</button>
+        <button id="btn-flip">Girar tablero</button>
+      </section>
+    </aside>
+
+    <div id="promotion-dialog" class="hidden">
+      <div class="promo-card">
+        <h2>Promoción</h2>
+        <p>Elegí una pieza:</p>
+        <div class="promo-options">
+          <button data-piece="q">♛ Dama</button>
+          <button data-piece="r">♜ Torre</button>
+          <button data-piece="b">♝ Alfil</button>
+          <button data-piece="n">♞ Caballo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="end-dialog" class="hidden">
+      <div class="end-card">
+        <h2 id="end-title">Fin de partida</h2>
+        <p id="end-body"></p>
+        <button id="end-new">Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
